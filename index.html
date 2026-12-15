@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danfa M. Ghibran Yazwa — Portofolio // Manchester United</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            mured: '#DA291C',
+            mugold: '#FBE122',
+            mublack: '#0A0A0C',
+            mudark: '#121217',
+            muaccent: '#C71F16',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .stadium-grid {
+      background-size: 32px 32px;
+      background-image: linear-gradient(to right, rgba(218, 41, 28, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(218, 41, 28, 0.05) 1px, transparent 1px);
+    }
+    .red-devil-glow {
+      box-shadow: 0 0 35px rgba(218, 41, 28, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 dark:bg-mublack dark:text-slate-100 stadium-grid transition-colors duration-300 font-sans antialiased">
+
+  <!-- Floating Glow -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[350px] rounded-full bg-mured/15 blur-[120px]"></div>
+    <div class="absolute bottom-10 right-10 w-[400px] h-[300px] rounded-full bg-mugold/5 blur-[100px]"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-mublack/90 border-b border-mured/20">
+    <div class="max-w-5xl mx-auto px-6 py-3.5 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <!-- Official Logo Manchester United -->
+        <img 
+          src="https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg" 
+          alt="Manchester United Logo" 
+          class="w-10 h-10 object-contain drop-shadow-[0_2px_8px_rgba(218,41,28,0.4)]"
+        />
+        <div class="flex flex-col">
+          <span class="font-extrabold text-sm sm:text-base tracking-tight text-white flex items-center gap-1.5">
+            Danfa M. Ghibran Yazwa <span class="text-mugold text-xs">★</span>
+          </span>
+          <span class="text-[10px] font-mono tracking-widest text-mured font-bold uppercase">THE RED DEVILS EDITION</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-6">
+        <nav class="hidden sm:flex items-center gap-6 text-xs uppercase tracking-wider font-bold text-slate-300">
+          <a href="#tentang" class="hover:text-mured transition">Tentang</a>
+          <a href="#pendidikan" class="hover:text-mured transition">Pendidikan</a>
+          <a href="#galeri" class="hover:text-mured transition">Galeri</a>
+          <a href="#kontak" class="hover:text-mured transition">Kontak</a>
+        </nav>
+        <span class="px-3 py-1 rounded bg-mured/20 text-mugold text-[10px] font-extrabold uppercase tracking-widest border border-mured/40 hidden md:inline-block">
+          🔴 GGMU
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6">
+
+    <!-- Hero Section -->
+    <section class="py-16 md:py-24 flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+      <div class="flex-1 text-center md:text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-mured/10 text-mured border border-mured/30 font-bold text-xs uppercase tracking-wider mb-6">
+          <span class="w-2 h-2 rounded-full bg-mugold animate-pulse"></span>
+          Mechanical Engineering · UMM // RED DEVIL
+        </div>
+        <h1 class="font-display text-4xl sm:text-6xl font-black tracking-tight text-white leading-[1.1]">
+          Halo, saya <span class="text-transparent bg-clip-text bg-gradient-to-r from-mured via-red-500 to-mugold">Danfa M. Ghibran Yazwa</span>, ST. MT.
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
+          Mahasiswa Teknik Mesin di Universitas Muhammadiyah Malang yang berkarakter, berdedikasi tinggi, dan tertarik pada engineering, pemrograman, dan analisis.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-4">
+          <a href="#pendidikan" class="px-6 py-3.5 rounded bg-mured hover:bg-red-700 text-white font-extrabold text-sm uppercase tracking-wider shadow-lg shadow-mured/30 transition flex items-center gap-2">
+            ⚽ Lihat Pendidikan
+          </a>
+          <a href="#kontak" class="px-6 py-3.5 rounded border-2 border-mured/50 hover:border-mured hover:bg-mured/10 text-white font-bold text-sm uppercase tracking-wider transition flex items-center gap-2">
+            ✉️ Hubungi Saya
+          </a>
+        </div>
+      </div>
+
+      <!-- Circular Frame with MU Shield Aesthetics (Clean Production Version) -->
+      <div class="flex flex-col items-center">
+        <div class="relative p-2 rounded-full border-2 border-mured/40 bg-mublack red-devil-glow">
+          <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-full overflow-hidden border-4 border-mured/60 bg-slate-950">
+            <img
+              id="profileImage"
+              src="WIN_20261215_19_39_46_Pro.jpg"
+              onerror="this.onerror=null; this.src='109532.jpeg';"
+              alt="Foto Danfa M. Ghibran Yazwa"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+          <!-- Tiny floating MU mini crest -->
+          <div class="absolute -top-1 -right-1 bg-mublack p-1.5 rounded-full border border-mured/40">
+            <img 
+              src="https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg" 
+              alt="MU Mini Crest" 
+              class="w-6 h-6"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang Saya -->
+    <section id="tentang" class="py-14 border-t border-mured/20">
+      <div class="p-7 sm:p-9 rounded-2xl bg-mudark border border-mured/20">
+        <span class="text-xs font-bold tracking-widest uppercase text-mured">01 // PROFIL</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Tentang Saya</h2>
+        <p class="mt-4 text-slate-300 leading-relaxed max-w-3xl">
+          Saya mahasiswa Teknik Mesin di Universitas Muhammadiyah Malang yang tertarik pada engineering, pemrograman, energi terbarukan, dan analisis muda. Bermental tangguh, menyukai tantangan, dan senang memadukan kedisiplinan mekanika dengan inovasi komputasi.
+        </p>
+
+        <!-- Data Diri / Biodata Singkat -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="p-4 rounded-xl bg-mublack/80 border border-mured/20">
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-mured block">Nama Lengkap</span>
+            <span class="text-sm font-bold text-white mt-1 block">Danfa M. Ghibran Yazwa</span>
+          </div>
+          <div class="p-4 rounded-xl bg-mublack/80 border border-mured/20">
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-mured block">Tanggal Lahir</span>
+            <span class="text-sm font-bold text-mugold mt-1 block">1 Agustus 2008 (01-08-2008)</span>
+          </div>
+          <div class="p-4 rounded-xl bg-mublack/80 border border-mured/20">
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-mured block">Program Studi</span>
+            <span class="text-sm font-bold text-white mt-1 block">Teknik Mesin — UMM</span>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-2.5 font-bold text-xs">
+          <span class="px-3.5 py-2 rounded bg-mured/10 text-mugold border border-mured/20">🔴 Engineering</span>
+          <span class="px-3.5 py-2 rounded bg-mured/10 text-mugold border border-mured/20">🔴 Gaming</span>
+          <span class="px-3.5 py-2 rounded bg-mured/10 text-mugold border border-mured/20">🔴 SOLID</span>
+          <span class="px-3.5 py-2 rounded bg-mured/10 text-mugold border border-mured/20">🔴 Pemrograman</span>
+          <span class="px-3.5 py-2 rounded bg-mured/10 text-mugold border border-mured/20">🔴 Analisis Muda</span>
+          <span class="px-3.5 py-2 rounded bg-mured/10 text-mugold border border-mured/20">🔴 Energi Terbarukan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Motivasi Hidup -->
+    <section class="py-12 border-t border-mured/20">
+      <span class="text-xs font-bold tracking-widest uppercase text-mured">02 // MOTIVASI</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 mb-6">Motivasi Hidup</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <blockquote class="p-6 rounded-2xl bg-mudark border border-mured/20 italic text-slate-200">
+          “Hidup bukan panggung para pecundang.”
+        </blockquote>
+        <blockquote class="p-6 rounded-2xl bg-mudark border border-mured/20 italic text-slate-200">
+          “Lakukanlah apa pun yang engkau cinta, cintai yang kau lakukan sampai di titik nadi yang terakhir.”
+        </blockquote>
+        <blockquote class="p-6 rounded-2xl bg-mudark border border-mured/20 italic text-slate-200">
+          “Lakukan hal sekecil apa pun dengan cinta yang besar.”
+        </blockquote>
+        <blockquote class="p-6 rounded-2xl bg-mudark border border-mured/20 italic text-slate-200">
+          “Terpujilah api cinta di tengah huru-hara.”
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Riwayat Pendidikan -->
+    <section id="pendidikan" class="py-12 border-t border-mured/20">
+      <span class="text-xs font-bold tracking-widest uppercase text-mured">03 // PENDIDIKAN</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 mb-6">Riwayat Pendidikan</h2>
+      <div class="space-y-4">
+        <div class="p-6 rounded-2xl bg-mudark border border-mured/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-white">Universitas Muhammadiyah Malang</h3>
+            <p class="text-sm text-slate-400">Teknik Mesin</p>
+          </div>
+          <span class="text-xs px-3.5 py-1.5 rounded bg-mured text-white font-extrabold uppercase tracking-wide">
+            2026 – Sekarang
+          </span>
+        </div>
+        <div class="p-6 rounded-2xl bg-mudark border border-mured/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-white">SMA Darul Ulum 1 Unggulan BPPT</h3>
+            <p class="text-sm text-slate-400">Jurusan IPA</p>
+          </div>
+          <span class="text-xs px-3.5 py-1.5 rounded bg-zinc-800 text-slate-300 font-extrabold uppercase tracking-wide">
+            Lulus 2026
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri & Dokumentasi -->
+    <section id="galeri" class="py-12 border-t border-mured/20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-mured">04 // ARSIP VISUAL</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Galeri Dokumentasi</h2>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-bold">
+          <button onclick="filterGallery('all', this)" class="filter-btn px-3.5 py-1.5 rounded bg-mured text-white transition">Semua</button>
+          <button onclick="filterGallery('umm', this)" class="filter-btn px-3.5 py-1.5 rounded bg-mudark border border-mured/20 text-slate-300 transition">Kuliah UMM</button>
+          <button onclick="filterGallery('sma', this)" class="filter-btn px-3.5 py-1.5 rounded bg-mudark border border-mured/20 text-slate-300 transition">Masa SMA</button>
+          <button onclick="filterGallery('aktivitas', this)" class="filter-btn px-3.5 py-1.5 rounded bg-mudark border border-mured/20 text-slate-300 transition">Aktivitas</button>
+        </div>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark border border-mured/15 cursor-pointer" data-category="umm" onclick="openLightbox('109532.jpeg', 'P2KK 23rd Pusdiklat Pengembangan SDM UMM')">
+          <div class="overflow-hidden">
+            <img src="109532.jpeg" alt="P2KK UMM" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-4">
+            <span class="text-[10px] font-extrabold uppercase text-mured">Kuliah UMM</span>
+            <h3 class="text-sm font-bold mt-1 text-white">P2KK 23rd Pusdiklat SDM UMM</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark border border-mured/15 cursor-pointer" data-category="umm" onclick="openLightbox('102938.jpg', 'Mahasiswa Teknik Mesin UMM')">
+          <div class="overflow-hidden">
+            <img src="102938.jpg" alt="Teknik Mesin UMM" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-4">
+            <span class="text-[10px] font-extrabold uppercase text-mured">Kuliah UMM</span>
+            <h3 class="text-sm font-bold mt-1 text-white">Kebersamaan Teknik Mesin UMM</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark border border-mured/15 cursor-pointer" data-category="umm" onclick="openLightbox('109535.jpeg', 'Sesi Kelas Pelatihan UMM')">
+          <div class="overflow-hidden">
+            <img src="109535.jpeg" alt="Kelas Pelatihan UMM" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-4">
+            <span class="text-[10px] font-extrabold uppercase text-mured">Kuliah UMM</span>
+            <h3 class="text-sm font-bold mt-1 text-white">Sesi Pelatihan Mahasiswa Baru</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark border border-mured/15 cursor-pointer" data-category="sma" onclick="openLightbox('122621.jpg', 'Foto Studio SMA Darul Ulum 1')">
+          <div class="overflow-hidden">
+            <img src="122621.jpg" alt="Studio SMA" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-4">
+            <span class="text-[10px] font-extrabold uppercase text-mured">Masa SMA</span>
+            <h3 class="text-sm font-bold mt-1 text-white">Kenangan Studio SMA Darul Ulum 1</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark border border-mured/15 cursor-pointer" data-category="sma" onclick="openLightbox('122617.jpg', 'Sahabat SMA Darul Ulum 1 Unggulan BPPT')">
+          <div class="overflow-hidden">
+            <img src="122617.jpg" alt="Sahabat SMA" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-4">
+            <span class="text-[10px] font-extrabold uppercase text-mured">Masa SMA</span>
+            <h3 class="text-sm font-bold mt-1 text-white">Angkatan SMA Darul Ulum 1 BPPT</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark border border-mured/15 cursor-pointer" data-category="sma" onclick="openLightbox('120002.jpg', 'Dokumentasi Angkatan Monokrom')">
+          <div class="overflow-hidden">
+            <img src="120002.jpg" alt="Angkatan Monokrom" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-4">
+            <span class="text-[10px] font-extrabold uppercase text-mured">Masa SMA</span>
+            <h3 class="text-sm font-bold mt-1 text-white">Dokumentasi Kebersamaan Kelas</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark border border-mured/15 cursor-pointer" data-category="aktivitas" onclick="openLightbox('138838.jpg', 'Suasana Acara & Konser Malam')">
+          <div class="overflow-hidden">
+            <img src="138838.jpg" alt="Acara Malam" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-4">
+            <span class="text-[10px] font-extrabold uppercase text-mured">Aktivitas</span>
+            <h3 class="text-sm font-bold mt-1 text-white">Malam Musik & Hiburan</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="py-12 border-t border-mured/20 mb-12">
+      <div class="p-7 sm:p-9 rounded-2xl bg-mudark border border-mured/20">
+        <span class="text-xs font-bold tracking-widest uppercase text-mured">05 // HUBUNGI SAYA</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Kontak</h2>
+        <p class="mt-2 text-slate-300 text-sm sm:text-base">
+          Terbuka untuk kolaborasi, proyek teknik, dan komunikasi. Hubungi saya lewat:
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="mailto:danfamuhamadgibran@gmail.com" class="px-5 py-3 rounded-xl bg-mured hover:bg-red-700 text-white font-extrabold text-sm shadow-lg shadow-mured/20 transition">
+            ✉️ danfamuhamadgibran@gmail.com
+          </a>
+          <button onclick="copyEmail()" id="copyBtn" class="px-4 py-3 rounded-xl bg-mublack border border-mured/30 hover:border-mured text-sm font-bold text-white transition">
+            📋 Salin Email
+          </button>
+          <a href="https://instagram.com/d4nnfvck_" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl bg-mublack border border-mured/30 hover:border-mured text-sm font-bold text-white transition">
+            Instagram @d4nnfvck_
+          </a>
+          <a href="https://www.tiktok.com/@dnfaagbrnn_" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl bg-mublack border border-mured/30 hover:border-mured text-sm font-bold text-white transition">
+            TikTok @dnfaagbrnn_
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-mured/20 py-8 text-center text-xs text-slate-500">
+    © 2026 Danfa M. Ghibran Yazwa. Proudly Powered by Manchester United Spirit // GGMU.
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="max-w-3xl w-full text-center" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="" class="max-h-[80vh] mx-auto rounded-xl border border-mured/30 shadow-2xl" />
+      <p id="lightboxCaption" class="text-white text-sm font-bold mt-4"></p>
+      <button onclick="closeLightbox()" class="mt-4 px-5 py-2 rounded-full border border-mured/40 bg-mured text-white text-xs font-bold uppercase tracking-wider">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    // Filter Galeri
+    function filterGallery(category, btnElement) {
+      const items = document.querySelectorAll('.gallery-item');
+      items.forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-mured', 'text-white');
+        btn.classList.add('bg-mudark', 'border', 'border-mured/20', 'text-slate-300');
+      });
+      if (btnElement) {
+        btn.classList.remove('bg-mudark', 'border', 'border-mured/20', 'text-slate-300');
+        btn.classList.add('bg-mured', 'text-white');
+      }
+    }
+
+    // Lightbox
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+    }
+
+    // Salin Email
+    function copyEmail() {
+      navigator.clipboard.writeText('danfamuhamadgibran@gmail.com');
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = '✅ Email Tersalin!';
+      setTimeout(() => { btn.textContent = '📋 Salin Email'; }, 2000);
+    }
+  </script>
+</body>
+</html>
