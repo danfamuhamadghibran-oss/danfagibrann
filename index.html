@@ -29,50 +29,177 @@
     }
   </script>
   <style>
+    /* Grid Stadion Bergerak Halus */
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 32px 32px; }
+    }
     .stadium-grid {
       background-size: 32px 32px;
-      background-image: linear-gradient(to right, rgba(218, 41, 28, 0.05) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(218, 41, 28, 0.05) 1px, transparent 1px);
+      background-image: linear-gradient(to right, rgba(218, 41, 28, 0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(218, 41, 28, 0.06) 1px, transparent 1px);
+      animation: gridMove 8s linear infinite;
+    }
+
+    /* Glow Berdenyut */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 25px rgba(218, 41, 28, 0.25), 0 0 50px rgba(251, 225, 34, 0.08); }
+      50% { box-shadow: 0 0 45px rgba(218, 41, 28, 0.55), 0 0 70px rgba(251, 225, 34, 0.2); }
     }
     .red-devil-glow {
-      box-shadow: 0 0 35px rgba(218, 41, 28, 0.25);
+      animation: pulseGlow 3.5s ease-in-out infinite;
+    }
+
+    /* Kilau Emas pada Teks */
+    @keyframes goldShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animate-shimmer {
+      background-size: 220% auto;
+      animation: goldShimmer 3.5s ease-in-out infinite;
+    }
+
+    /* Melayang Naik Turun */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Mengapung Halus untuk Kartu & Badge */
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-bob {
+      animation: gentleBob 3.8s ease-in-out infinite;
+    }
+    .delay-1 { animation-delay: 0.4s; }
+    .delay-2 { animation-delay: 0.8s; }
+    .delay-3 { animation-delay: 1.2s; }
+    .delay-4 { animation-delay: 1.6s; }
+
+    /* Radar Berputar Searah & Berlawanan Jarum Jam */
+    @keyframes spinRadar {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinRadarReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .animate-radar {
+      animation: spinRadar 12s linear infinite;
+    }
+    .animate-radar-reverse {
+      animation: spinRadarReverse 18s linear infinite;
+    }
+
+    /* Efek Kilau Melintas pada Tombol & Kartu */
+    @keyframes shineSweep {
+      0% { left: -100%; }
+      60%, 100% { left: 150%; }
+    }
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shine::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.28), transparent);
+      transform: skewX(-20deg);
+      animation: shineSweep 4s infinite;
+    }
+
+    /* Kursor Typing Effect */
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background-color: #FBE122;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blinkCaret 0.75s infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Hover Interaktif Semua Kartu */
+    .mu-card-hover {
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .mu-card-hover:hover {
+      transform: translateY(-7px) scale(1.015);
+      border-color: rgba(218, 41, 28, 0.7);
+      box-shadow: 0 15px 35px -8px rgba(218, 41, 28, 0.45);
     }
   </style>
 </head>
-<body class="bg-slate-900 text-slate-100 dark:bg-mublack dark:text-slate-100 stadium-grid transition-colors duration-300 font-sans antialiased">
+<body class="bg-slate-900 text-slate-100 dark:bg-mublack dark:text-slate-100 stadium-grid transition-colors duration-300 font-sans antialiased overflow-x-hidden">
 
-  <!-- Floating Glow -->
-  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
-    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[350px] rounded-full bg-mured/15 blur-[120px]"></div>
-    <div class="absolute bottom-10 right-10 w-[400px] h-[300px] rounded-full bg-mugold/5 blur-[100px]"></div>
+  <!-- Progress Bar di Paling Atas Layar -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-mured via-mugold to-mured z-50 transition-all duration-150" style="width: 0%;"></div>
+
+  <!-- Canvas Partikel Bara Api Red Devils -->
+  <canvas id="emberCanvas" class="pointer-events-none fixed inset-0 -z-10"></canvas>
+
+  <!-- Floating Ambient Glow -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-20">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[750px] h-[380px] rounded-full bg-mured/20 blur-[130px] animate-pulse"></div>
+    <div class="absolute bottom-10 right-10 w-[450px] h-[320px] rounded-full bg-mugold/10 blur-[110px] animate-pulse"></div>
   </div>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-mublack/90 border-b border-mured/20">
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-mublack/85 border-b border-mured/30">
     <div class="max-w-5xl mx-auto px-6 py-3.5 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3">
+      <a href="#" class="flex items-center gap-3 group">
         <!-- Official Logo Manchester United -->
         <img 
           src="https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg" 
           alt="Manchester United Logo" 
-          class="w-10 h-10 object-contain drop-shadow-[0_2px_8px_rgba(218,41,28,0.4)]"
+          class="w-10 h-10 object-contain drop-shadow-[0_2px_10px_rgba(218,41,28,0.6)] animate-bob transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12"
         />
         <div class="flex flex-col">
           <span class="font-extrabold text-sm sm:text-base tracking-tight text-white flex items-center gap-1.5">
-            Danfa M. Ghibran Yazwa <span class="text-mugold text-xs">★</span>
+            Danfa M. Ghibran Yazwa <span class="text-mugold text-xs animate-spin" style="animation-duration: 6s;">★</span>
           </span>
-          <span class="text-[10px] font-mono tracking-widest text-mured font-bold uppercase">THE RED DEVILS EDITION</span>
+          <span class="text-[10px] font-mono tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-mured via-mugold to-mured animate-shimmer font-bold uppercase">
+            THE RED DEVILS EDITION
+          </span>
         </div>
       </a>
 
       <div class="flex items-center gap-6">
         <nav class="hidden sm:flex items-center gap-6 text-xs uppercase tracking-wider font-bold text-slate-300">
-          <a href="#tentang" class="hover:text-mured transition">Tentang</a>
-          <a href="#pendidikan" class="hover:text-mured transition">Pendidikan</a>
-          <a href="#galeri" class="hover:text-mured transition">Galeri</a>
-          <a href="#kontak" class="hover:text-mured transition">Kontak</a>
+          <a href="#tentang" class="hover:text-mugold transition hover:-translate-y-0.5">Tentang</a>
+          <a href="#pendidikan" class="hover:text-mugold transition hover:-translate-y-0.5">Pendidikan</a>
+          <a href="#galeri" class="hover:text-mugold transition hover:-translate-y-0.5">Galeri</a>
+          <a href="#kontak" class="hover:text-mugold transition hover:-translate-y-0.5">Kontak</a>
         </nav>
-        <span class="px-3 py-1 rounded bg-mured/20 text-mugold text-[10px] font-extrabold uppercase tracking-widest border border-mured/40 hidden md:inline-block">
+        <span class="px-3 py-1 rounded bg-mured/20 text-mugold text-[10px] font-extrabold uppercase tracking-widest border border-mured/50 hidden md:inline-block animate-pulse">
           🔴 GGMU
         </span>
       </div>
@@ -83,122 +210,132 @@
 
     <!-- Hero Section -->
     <section class="py-16 md:py-24 flex flex-col-reverse md:flex-row items-center justify-between gap-12">
-      <div class="flex-1 text-center md:text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-mured/10 text-mured border border-mured/30 font-bold text-xs uppercase tracking-wider mb-6">
-          <span class="w-2 h-2 rounded-full bg-mugold animate-pulse"></span>
-          Mechanical Engineering · UMM // RED DEVIL
+      <div class="flex-1 text-center md:text-left reveal visible">
+        <!-- Typing Effect Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-mured/15 text-mured border border-mured/40 font-bold text-xs uppercase tracking-wider mb-6 min-h-[32px] animate-bob">
+          <span class="w-2 h-2 rounded-full bg-mugold animate-ping"></span>
+          <span id="typingText">Mechanical Engineering · UMM</span><span class="typing-cursor"></span>
         </div>
+
         <h1 class="font-display text-4xl sm:text-6xl font-black tracking-tight text-white leading-[1.1]">
-          Halo, saya <span class="text-transparent bg-clip-text bg-gradient-to-r from-mured via-red-500 to-mugold">Danfa M. Ghibran Yazwa</span>, ST. MT.
+          Halo, saya <span class="text-transparent bg-clip-text bg-gradient-to-r from-mured via-mugold to-mured animate-shimmer">Danfa M. Ghibran Yazwa</span>, ST. MT.
         </h1>
         <p class="mt-5 text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
           Mahasiswa Teknik Mesin di Universitas Muhammadiyah Malang yang berkarakter, berdedikasi tinggi, dan tertarik pada engineering, pemrograman, dan analisis.
         </p>
         <div class="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-4">
-          <a href="#pendidikan" class="px-6 py-3.5 rounded bg-mured hover:bg-red-700 text-white font-extrabold text-sm uppercase tracking-wider shadow-lg shadow-mured/30 transition flex items-center gap-2">
+          <a href="#pendidikan" class="btn-shine px-6 py-3.5 rounded bg-mured hover:bg-red-700 text-white font-extrabold text-sm uppercase tracking-wider shadow-lg shadow-mured/40 hover:scale-105 active:scale-95 transition flex items-center gap-2">
             ⚽ Lihat Pendidikan
           </a>
-          <a href="#kontak" class="px-6 py-3.5 rounded border-2 border-mured/50 hover:border-mured hover:bg-mured/10 text-white font-bold text-sm uppercase tracking-wider transition flex items-center gap-2">
+          <a href="#kontak" class="btn-shine px-6 py-3.5 rounded border-2 border-mured/60 hover:border-mugold hover:bg-mured/15 text-white font-bold text-sm uppercase tracking-wider hover:scale-105 active:scale-95 transition flex items-center gap-2">
             ✉️ Hubungi Saya
           </a>
         </div>
       </div>
 
-      <!-- Circular Frame with MU Shield Aesthetics (Clean Production Version) -->
-      <div class="flex flex-col items-center">
-        <div class="relative p-2 rounded-full border-2 border-mured/40 bg-mublack red-devil-glow">
-          <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-full overflow-hidden border-4 border-mured/60 bg-slate-950">
-            <img
-              id="profileImage"
-              src="WIN_20261215_19_39_46_Pro.jpg"
-              onerror="this.onerror=null; this.src='109532.jpeg';"
-              alt="Foto Danfa M. Ghibran Yazwa"
-              class="w-full h-full object-cover object-center"
-            />
-          </div>
-          <!-- Tiny floating MU mini crest -->
-          <div class="absolute -top-1 -right-1 bg-mublack p-1.5 rounded-full border border-mured/40">
-            <img 
-              src="https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg" 
-              alt="MU Mini Crest" 
-              class="w-6 h-6"
-            />
+      <!-- Circular Frame with Double Rotating Radar & Floating Animation -->
+      <div class="flex flex-col items-center reveal visible">
+        <div class="relative p-4 rounded-full animate-float">
+          <!-- Outer Rotating Radar Ring -->
+          <div class="absolute inset-0 rounded-full border-2 border-dashed border-mured/70 animate-radar pointer-events-none"></div>
+          <!-- Inner Counter-Rotating Gold Ring -->
+          <div class="absolute inset-2 rounded-full border border-dotted border-mugold/60 animate-radar-reverse pointer-events-none"></div>
+
+          <div class="relative p-2 rounded-full border-2 border-mured/60 bg-mublack red-devil-glow">
+            <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-full overflow-hidden border-4 border-mured/80 bg-slate-950">
+              <img
+                id="profileImage"
+                src="WIN_20261215_19_39_46_Pro.jpg"
+                onerror="this.onerror=null; this.src='109532.jpeg';"
+                alt="Foto Danfa M. Ghibran Yazwa"
+                class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-110"
+              />
+            </div>
+            <!-- Floating MU Mini Crest -->
+            <div class="absolute -top-1 -right-1 bg-mublack p-1.5 rounded-full border border-mugold/60 shadow-lg animate-bounce" style="animation-duration: 3s;">
+              <img 
+                src="https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg" 
+                alt="MU Mini Crest" 
+                class="w-6 h-6"
+              />
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Tentang Saya -->
-    <section id="tentang" class="py-14 border-t border-mured/20">
-      <div class="p-7 sm:p-9 rounded-2xl bg-mudark border border-mured/20">
+    <section id="tentang" class="py-14 border-t border-mured/25 reveal">
+      <div class="p-7 sm:p-9 rounded-2xl bg-mudark/90 backdrop-blur-sm border border-mured/25 mu-card-hover">
         <span class="text-xs font-bold tracking-widest uppercase text-mured">01 // PROFIL</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Tentang Saya</h2>
         <p class="mt-4 text-slate-300 leading-relaxed max-w-3xl">
           Saya mahasiswa Teknik Mesin di Universitas Muhammadiyah Malang yang tertarik pada engineering, pemrograman, energi terbarukan, dan analisis muda. Bermental tangguh, menyukai tantangan, dan senang memadukan kedisiplinan mekanika dengan inovasi komputasi.
         </p>
 
-        <!-- Data Diri / Biodata Singkat -->
+        <!-- Data Diri / Biodata Singkat (Semua Mengapung Bergantian) -->
         <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div class="p-4 rounded-xl bg-mublack/80 border border-mured/20">
+          <div class="p-4 rounded-xl bg-mublack/85 border border-mured/25 mu-card-hover animate-bob delay-1">
             <span class="text-[10px] font-extrabold uppercase tracking-widest text-mured block">Nama Lengkap</span>
             <span class="text-sm font-bold text-white mt-1 block">Danfa M. Ghibran Yazwa</span>
           </div>
-          <div class="p-4 rounded-xl bg-mublack/80 border border-mured/20">
+          <div class="p-4 rounded-xl bg-mublack/85 border border-mured/25 mu-card-hover animate-bob delay-2">
             <span class="text-[10px] font-extrabold uppercase tracking-widest text-mured block">Tanggal Lahir</span>
             <span class="text-sm font-bold text-mugold mt-1 block">1 Agustus 2008 (01-08-2008)</span>
           </div>
-          <div class="p-4 rounded-xl bg-mublack/80 border border-mured/20">
+          <div class="p-4 rounded-xl bg-mublack/85 border border-mured/25 mu-card-hover animate-bob delay-3">
             <span class="text-[10px] font-extrabold uppercase tracking-widest text-mured block">Program Studi</span>
             <span class="text-sm font-bold text-white mt-1 block">Teknik Mesin — UMM</span>
           </div>
         </div>
 
+        <!-- Skill Badges Mengapung Bergantian -->
         <div class="mt-6 flex flex-wrap gap-2.5 font-bold text-xs">
-          <span class="px-3.5 py-2 rounded bg-mured/10 text-mugold border border-mured/20">🔴 Engineering</span>
-          <span class="px-3.5 py-2 rounded bg-mured/10 text-mugold border border-mured/20">🔴 Gaming</span>
-          <span class="px-3.5 py-2 rounded bg-mured/10 text-mugold border border-mured/20">🔴 SOLID</span>
-          <span class="px-3.5 py-2 rounded bg-mured/10 text-mugold border border-mured/20">🔴 Pemrograman</span>
-          <span class="px-3.5 py-2 rounded bg-mured/10 text-mugold border border-mured/20">🔴 Analisis Muda</span>
-          <span class="px-3.5 py-2 rounded bg-mured/10 text-mugold border border-mured/20">🔴 Energi Terbarukan</span>
+          <span class="px-3.5 py-2 rounded bg-mured/15 text-mugold border border-mured/30 hover:bg-mured/30 transition animate-bob delay-1">🔴 Engineering</span>
+          <span class="px-3.5 py-2 rounded bg-mured/15 text-mugold border border-mured/30 hover:bg-mured/30 transition animate-bob delay-2">🔴 Gaming</span>
+          <span class="px-3.5 py-2 rounded bg-mured/15 text-mugold border border-mured/30 hover:bg-mured/30 transition animate-bob delay-3">🔴 SOLID</span>
+          <span class="px-3.5 py-2 rounded bg-mured/15 text-mugold border border-mured/30 hover:bg-mured/30 transition animate-bob delay-4">🔴 Pemrograman</span>
+          <span class="px-3.5 py-2 rounded bg-mured/15 text-mugold border border-mured/30 hover:bg-mured/30 transition animate-bob delay-1">🔴 Analisis Muda</span>
+          <span class="px-3.5 py-2 rounded bg-mured/15 text-mugold border border-mured/30 hover:bg-mured/30 transition animate-bob delay-2">🔴 Energi Terbarukan</span>
         </div>
       </div>
     </section>
 
     <!-- Motivasi Hidup -->
-    <section class="py-12 border-t border-mured/20">
+    <section class="py-12 border-t border-mured/25 reveal">
       <span class="text-xs font-bold tracking-widest uppercase text-mured">02 // MOTIVASI</span>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 mb-6">Motivasi Hidup</h2>
       <div class="grid sm:grid-cols-2 gap-4">
-        <blockquote class="p-6 rounded-2xl bg-mudark border border-mured/20 italic text-slate-200">
+        <blockquote class="p-6 rounded-2xl bg-mudark/90 border border-mured/25 italic text-slate-200 mu-card-hover animate-bob delay-1">
           “Hidup bukan panggung para pecundang.”
         </blockquote>
-        <blockquote class="p-6 rounded-2xl bg-mudark border border-mured/20 italic text-slate-200">
+        <blockquote class="p-6 rounded-2xl bg-mudark/90 border border-mured/25 italic text-slate-200 mu-card-hover animate-bob delay-2">
           “Lakukanlah apa pun yang engkau cinta, cintai yang kau lakukan sampai di titik nadi yang terakhir.”
         </blockquote>
-        <blockquote class="p-6 rounded-2xl bg-mudark border border-mured/20 italic text-slate-200">
+        <blockquote class="p-6 rounded-2xl bg-mudark/90 border border-mured/25 italic text-slate-200 mu-card-hover animate-bob delay-3">
           “Lakukan hal sekecil apa pun dengan cinta yang besar.”
         </blockquote>
-        <blockquote class="p-6 rounded-2xl bg-mudark border border-mured/20 italic text-slate-200">
+        <blockquote class="p-6 rounded-2xl bg-mudark/90 border border-mured/25 italic text-slate-200 mu-card-hover animate-bob delay-4">
           “Terpujilah api cinta di tengah huru-hara.”
         </blockquote>
       </div>
     </section>
 
     <!-- Riwayat Pendidikan -->
-    <section id="pendidikan" class="py-12 border-t border-mured/20">
+    <section id="pendidikan" class="py-12 border-t border-mured/25 reveal">
       <span class="text-xs font-bold tracking-widest uppercase text-mured">03 // PENDIDIKAN</span>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 mb-6">Riwayat Pendidikan</h2>
       <div class="space-y-4">
-        <div class="p-6 rounded-2xl bg-mudark border border-mured/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="p-6 rounded-2xl bg-mudark/90 border border-mured/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 mu-card-hover animate-bob delay-1">
           <div>
             <h3 class="text-lg font-bold text-white">Universitas Muhammadiyah Malang</h3>
             <p class="text-sm text-slate-400">Teknik Mesin</p>
           </div>
-          <span class="text-xs px-3.5 py-1.5 rounded bg-mured text-white font-extrabold uppercase tracking-wide">
+          <span class="btn-shine text-xs px-3.5 py-1.5 rounded bg-mured text-white font-extrabold uppercase tracking-wide">
             2026 – Sekarang
           </span>
         </div>
-        <div class="p-6 rounded-2xl bg-mudark border border-mured/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="p-6 rounded-2xl bg-mudark/90 border border-mured/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 mu-card-hover animate-bob delay-2">
           <div>
             <h3 class="text-lg font-bold text-white">SMA Darul Ulum 1 Unggulan BPPT</h3>
             <p class="text-sm text-slate-400">Jurusan IPA</p>
@@ -211,24 +348,24 @@
     </section>
 
     <!-- Galeri & Dokumentasi -->
-    <section id="galeri" class="py-12 border-t border-mured/20">
+    <section id="galeri" class="py-12 border-t border-mured/25 reveal">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <span class="text-xs font-bold tracking-widest uppercase text-mured">04 // ARSIP VISUAL</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Galeri Dokumentasi</h2>
         </div>
         <div class="flex flex-wrap gap-2 text-xs font-bold">
-          <button onclick="filterGallery('all', this)" class="filter-btn px-3.5 py-1.5 rounded bg-mured text-white transition">Semua</button>
-          <button onclick="filterGallery('umm', this)" class="filter-btn px-3.5 py-1.5 rounded bg-mudark border border-mured/20 text-slate-300 transition">Kuliah UMM</button>
-          <button onclick="filterGallery('sma', this)" class="filter-btn px-3.5 py-1.5 rounded bg-mudark border border-mured/20 text-slate-300 transition">Masa SMA</button>
-          <button onclick="filterGallery('aktivitas', this)" class="filter-btn px-3.5 py-1.5 rounded bg-mudark border border-mured/20 text-slate-300 transition">Aktivitas</button>
+          <button onclick="filterGallery('all', this)" class="filter-btn px-3.5 py-1.5 rounded bg-mured text-white transition hover:scale-105">Semua</button>
+          <button onclick="filterGallery('umm', this)" class="filter-btn px-3.5 py-1.5 rounded bg-mudark border border-mured/25 text-slate-300 transition hover:scale-105">Kuliah UMM</button>
+          <button onclick="filterGallery('sma', this)" class="filter-btn px-3.5 py-1.5 rounded bg-mudark border border-mured/25 text-slate-300 transition hover:scale-105">Masa SMA</button>
+          <button onclick="filterGallery('aktivitas', this)" class="filter-btn px-3.5 py-1.5 rounded bg-mudark border border-mured/25 text-slate-300 transition hover:scale-105">Aktivitas</button>
         </div>
       </div>
 
       <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark border border-mured/15 cursor-pointer" data-category="umm" onclick="openLightbox('109532.jpeg', 'P2KK 23rd Pusdiklat Pengembangan SDM UMM')">
+        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark/90 border border-mured/20 cursor-pointer mu-card-hover animate-bob delay-1" data-category="umm" onclick="openLightbox('109532.jpeg', 'P2KK 23rd Pusdiklat Pengembangan SDM UMM')">
           <div class="overflow-hidden">
-            <img src="109532.jpeg" alt="P2KK UMM" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300" />
+            <img src="109532.jpeg" alt="P2KK UMM" class="w-full h-56 object-cover group-hover:scale-110 transition duration-500" />
           </div>
           <div class="p-4">
             <span class="text-[10px] font-extrabold uppercase text-mured">Kuliah UMM</span>
@@ -236,9 +373,9 @@
           </div>
         </div>
 
-        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark border border-mured/15 cursor-pointer" data-category="umm" onclick="openLightbox('102938.jpg', 'Mahasiswa Teknik Mesin UMM')">
+        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark/90 border border-mured/20 cursor-pointer mu-card-hover animate-bob delay-2" data-category="umm" onclick="openLightbox('102938.jpg', 'Mahasiswa Teknik Mesin UMM')">
           <div class="overflow-hidden">
-            <img src="102938.jpg" alt="Teknik Mesin UMM" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300" />
+            <img src="102938.jpg" alt="Teknik Mesin UMM" class="w-full h-56 object-cover group-hover:scale-110 transition duration-500" />
           </div>
           <div class="p-4">
             <span class="text-[10px] font-extrabold uppercase text-mured">Kuliah UMM</span>
@@ -246,9 +383,9 @@
           </div>
         </div>
 
-        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark border border-mured/15 cursor-pointer" data-category="umm" onclick="openLightbox('109535.jpeg', 'Sesi Kelas Pelatihan UMM')">
+        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark/90 border border-mured/20 cursor-pointer mu-card-hover animate-bob delay-3" data-category="umm" onclick="openLightbox('109535.jpeg', 'Sesi Kelas Pelatihan UMM')">
           <div class="overflow-hidden">
-            <img src="109535.jpeg" alt="Kelas Pelatihan UMM" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300" />
+            <img src="109535.jpeg" alt="Kelas Pelatihan UMM" class="w-full h-56 object-cover group-hover:scale-110 transition duration-500" />
           </div>
           <div class="p-4">
             <span class="text-[10px] font-extrabold uppercase text-mured">Kuliah UMM</span>
@@ -256,9 +393,9 @@
           </div>
         </div>
 
-        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark border border-mured/15 cursor-pointer" data-category="sma" onclick="openLightbox('122621.jpg', 'Foto Studio SMA Darul Ulum 1')">
+        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark/90 border border-mured/20 cursor-pointer mu-card-hover animate-bob delay-4" data-category="sma" onclick="openLightbox('122621.jpg', 'Foto Studio SMA Darul Ulum 1')">
           <div class="overflow-hidden">
-            <img src="122621.jpg" alt="Studio SMA" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300" />
+            <img src="122621.jpg" alt="Studio SMA" class="w-full h-56 object-cover group-hover:scale-110 transition duration-500" />
           </div>
           <div class="p-4">
             <span class="text-[10px] font-extrabold uppercase text-mured">Masa SMA</span>
@@ -266,9 +403,9 @@
           </div>
         </div>
 
-        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark border border-mured/15 cursor-pointer" data-category="sma" onclick="openLightbox('122617.jpg', 'Sahabat SMA Darul Ulum 1 Unggulan BPPT')">
+        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark/90 border border-mured/20 cursor-pointer mu-card-hover animate-bob delay-1" data-category="sma" onclick="openLightbox('122617.jpg', 'Sahabat SMA Darul Ulum 1 Unggulan BPPT')">
           <div class="overflow-hidden">
-            <img src="122617.jpg" alt="Sahabat SMA" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300" />
+            <img src="122617.jpg" alt="Sahabat SMA" class="w-full h-56 object-cover group-hover:scale-110 transition duration-500" />
           </div>
           <div class="p-4">
             <span class="text-[10px] font-extrabold uppercase text-mured">Masa SMA</span>
@@ -276,9 +413,9 @@
           </div>
         </div>
 
-        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark border border-mured/15 cursor-pointer" data-category="sma" onclick="openLightbox('120002.jpg', 'Dokumentasi Angkatan Monokrom')">
+        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark/90 border border-mured/20 cursor-pointer mu-card-hover animate-bob delay-2" data-category="sma" onclick="openLightbox('120002.jpg', 'Dokumentasi Angkatan Monokrom')">
           <div class="overflow-hidden">
-            <img src="120002.jpg" alt="Angkatan Monokrom" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300" />
+            <img src="120002.jpg" alt="Angkatan Monokrom" class="w-full h-56 object-cover group-hover:scale-110 transition duration-500" />
           </div>
           <div class="p-4">
             <span class="text-[10px] font-extrabold uppercase text-mured">Masa SMA</span>
@@ -286,9 +423,9 @@
           </div>
         </div>
 
-        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark border border-mured/15 cursor-pointer" data-category="aktivitas" onclick="openLightbox('138838.jpg', 'Suasana Acara & Konser Malam')">
+        <div class="gallery-item group overflow-hidden rounded-2xl bg-mudark/90 border border-mured/20 cursor-pointer mu-card-hover animate-bob delay-3" data-category="aktivitas" onclick="openLightbox('138838.jpg', 'Suasana Acara & Konser Malam')">
           <div class="overflow-hidden">
-            <img src="138838.jpg" alt="Acara Malam" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300" />
+            <img src="138838.jpg" alt="Acara Malam" class="w-full h-56 object-cover group-hover:scale-110 transition duration-500" />
           </div>
           <div class="p-4">
             <span class="text-[10px] font-extrabold uppercase text-mured">Aktivitas</span>
@@ -299,24 +436,24 @@
     </section>
 
     <!-- Kontak -->
-    <section id="kontak" class="py-12 border-t border-mured/20 mb-12">
-      <div class="p-7 sm:p-9 rounded-2xl bg-mudark border border-mured/20">
+    <section id="kontak" class="py-12 border-t border-mured/25 mb-12 reveal">
+      <div class="p-7 sm:p-9 rounded-2xl bg-mudark/90 border border-mured/25 mu-card-hover">
         <span class="text-xs font-bold tracking-widest uppercase text-mured">05 // HUBUNGI SAYA</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Kontak</h2>
         <p class="mt-2 text-slate-300 text-sm sm:text-base">
           Terbuka untuk kolaborasi, proyek teknik, dan komunikasi. Hubungi saya lewat:
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href="mailto:danfamuhamadgibran@gmail.com" class="px-5 py-3 rounded-xl bg-mured hover:bg-red-700 text-white font-extrabold text-sm shadow-lg shadow-mured/20 transition">
+          <a href="mailto:danfamuhamadgibran@gmail.com" class="btn-shine px-5 py-3 rounded-xl bg-mured hover:bg-red-700 text-white font-extrabold text-sm shadow-lg shadow-mured/30 hover:scale-105 transition">
             ✉️ danfamuhamadgibran@gmail.com
           </a>
-          <button onclick="copyEmail()" id="copyBtn" class="px-4 py-3 rounded-xl bg-mublack border border-mured/30 hover:border-mured text-sm font-bold text-white transition">
+          <button onclick="copyEmail()" id="copyBtn" class="px-4 py-3 rounded-xl bg-mublack border border-mured/35 hover:border-mugold text-sm font-bold text-white hover:scale-105 transition animate-bob delay-1">
             📋 Salin Email
           </button>
-          <a href="https://instagram.com/d4nnfvck_" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl bg-mublack border border-mured/30 hover:border-mured text-sm font-bold text-white transition">
+          <a href="https://instagram.com/d4nnfvck_" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl bg-mublack border border-mured/35 hover:border-mugold text-sm font-bold text-white hover:scale-105 transition animate-bob delay-2">
             Instagram @d4nnfvck_
           </a>
-          <a href="https://www.tiktok.com/@dnfaagbrnn_" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl bg-mublack border border-mured/30 hover:border-mured text-sm font-bold text-white transition">
+          <a href="https://www.tiktok.com/@dnfaagbrnn_" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl bg-mublack border border-mured/35 hover:border-mugold text-sm font-bold text-white hover:scale-105 transition animate-bob delay-3">
             TikTok @dnfaagbrnn_
           </a>
         </div>
@@ -325,21 +462,120 @@
 
   </main>
 
-  <footer class="border-t border-mured/20 py-8 text-center text-xs text-slate-500">
+  <footer class="border-t border-mured/25 py-8 text-center text-xs text-slate-500">
     © 2026 Danfa M. Ghibran Yazwa. Proudly Powered by Manchester United Spirit // GGMU.
   </footer>
 
   <!-- Lightbox Modal -->
   <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
     <div class="max-w-3xl w-full text-center" onclick="event.stopPropagation()">
-      <img id="lightboxImg" src="" alt="" class="max-h-[80vh] mx-auto rounded-xl border border-mured/30 shadow-2xl" />
+      <img id="lightboxImg" src="" alt="" class="max-h-[80vh] mx-auto rounded-xl border border-mured/40 shadow-2xl" />
       <p id="lightboxCaption" class="text-white text-sm font-bold mt-4"></p>
-      <button onclick="closeLightbox()" class="mt-4 px-5 py-2 rounded-full border border-mured/40 bg-mured text-white text-xs font-bold uppercase tracking-wider">Tutup</button>
+      <button onclick="closeLightbox()" class="mt-4 px-5 py-2 rounded-full border border-mured/50 bg-mured text-white text-xs font-bold uppercase tracking-wider">Tutup</button>
     </div>
   </div>
 
   <script>
-    // Filter Galeri
+    // 1. Partikel Bara Api Red Devils di Latar Belakang
+    const canvas = document.getElementById('emberCanvas');
+    const ctx = canvas.getContext('2d');
+    let embers = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 45; i++) {
+      embers.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.5 + 0.8,
+        speedY: Math.random() * 0.8 + 0.25,
+        speedX: (Math.random() - 0.5) * 0.4,
+        color: Math.random() > 0.25 ? 'rgba(218, 41, 28, 0.55)' : 'rgba(251, 225, 34, 0.45)'
+      });
+    }
+
+    function animateEmbers() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      embers.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+
+        p.y -= p.speedY;
+        p.x += p.speedX;
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+      });
+      requestAnimationFrame(animateEmbers);
+    }
+    animateEmbers();
+
+    // 2. Scroll Progress Bar Atas
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = pct + '%';
+    });
+
+    // 3. Typing Effect Otomatis
+    const roles = [
+      "Mechanical Engineering · UMM",
+      "The Red Devils Enthusiast // GGMU",
+      "Renewable Energy & Programming",
+      "Young Analyst & Innovator"
+    ];
+    let roleIdx = 0;
+    let charIdx = roles[0].length;
+    let isDeleting = true;
+    const typingEl = document.getElementById('typingText');
+
+    function typeLoop() {
+      const currentRole = roles[roleIdx];
+      if (isDeleting) {
+        charIdx--;
+        typingEl.textContent = currentRole.substring(0, charIdx);
+        if (charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          setTimeout(typeLoop, 300);
+          return;
+        }
+        setTimeout(typeLoop, 30);
+      } else {
+        charIdx++;
+        typingEl.textContent = currentRole.substring(0, charIdx);
+        if (charIdx === currentRole.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 2000);
+          return;
+        }
+        setTimeout(typeLoop, 60);
+      }
+    }
+    setTimeout(typeLoop, 2000);
+
+    // 4. Scroll Reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // 5. Filter Galeri
     function filterGallery(category, btnElement) {
       const items = document.querySelectorAll('.gallery-item');
       items.forEach(item => {
@@ -352,15 +588,15 @@
 
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.classList.remove('bg-mured', 'text-white');
-        btn.classList.add('bg-mudark', 'border', 'border-mured/20', 'text-slate-300');
+        btn.classList.add('bg-mudark', 'border', 'border-mured/25', 'text-slate-300');
       });
       if (btnElement) {
-        btn.classList.remove('bg-mudark', 'border', 'border-mured/20', 'text-slate-300');
-        btn.classList.add('bg-mured', 'text-white');
+        btnElement.classList.remove('bg-mudark', 'border', 'border-mured/25', 'text-slate-300');
+        btnElement.classList.add('bg-mured', 'text-white');
       }
     }
 
-    // Lightbox
+    // 6. Lightbox
     function openLightbox(src, caption) {
       document.getElementById('lightboxImg').src = src;
       document.getElementById('lightboxCaption').textContent = caption;
@@ -370,7 +606,7 @@
       document.getElementById('lightbox').classList.add('hidden');
     }
 
-    // Salin Email
+    // 7. Salin Email
     function copyEmail() {
       navigator.clipboard.writeText('danfamuhamadgibran@gmail.com');
       const btn = document.getElementById('copyBtn');
